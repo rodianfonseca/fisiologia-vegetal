@@ -1,0 +1,380 @@
+---
+title: "Práctica 8 – Fotomorfogénesis y Escotomorfogénesis"
+lang: es
+format:
+  pdf:
+    toc: false
+    number-sections: false
+    classoption: [twocolumn]
+    fontsize: 10pt
+    geometry: top=1.0cm,bottom=1.5cm,left=1.5cm,right=1.5cm
+    mainfont: "Fira Sans"
+    linestretch: 1.2
+    papersize: letter
+    keep-tex: true
+    template-partials: 
+      - title.tex
+    include-in-header:
+      text: |
+        \usepackage{tikz}
+        \usepackage{graphicx}
+        \usepackage{amsmath}
+        \usepackage{multirow}
+        \renewcommand{\arraystretch}{1.9}
+editor: 
+  markdown: 
+    wrap: sentence
+---
+
+**Fecha**: \hrulefill \hfill \textbf{Grupo}: \hrulefill
+
+**Nombre:** \hrulefill
+
+**Objetivos:** 
+
+- Evaluar el efecto de la calidad y presencia/ausencia de luz sobre las respuestas fotomórficas y el desarrollo de plántulas de dicotiledóneas.
+- Comparar cuantitativamente las características del crecimiento etiolado (escotomorfogénesis) frente al desarrollo desetiolado (fotomorfogénesis).
+
+
+## 1. Materiales
+
+- 90 semillas de frijol (*Phaseolus vulgaris*) o lenteja (*Lens culinaris*).
+- 9 cajas de Petri o macetas pequeñas con vermiculita/algodón.
+- Papel aluminio.
+- Papel celofán de color rojo.
+- Regla graduada milimetrada y pie de rey / calibrador.
+- Tijeras y cinta de enmascarar.
+
+## 2. Aspectos Teóricos e Introducción
+
+La luz no solo proporciona la energía para la fotosíntesis, sino que actúa como una señal ambiental crítica que dirige el desarrollo vegetal a través de la **fotomorfogénesis**. En ausencia de luz, la plántula activa el programa de **escotomorfogénesis** (etiolación), priorizando la elongación del vástago para atravesar el suelo antes de agotar las reservas de la semilla. Este cambio morfogénico está mediado por fotorreceptores especializados como los **fitocromos** (sensibles a luz Roja/Roja Lejana, $R/FR$) y los **criptocromos/fototropinas** (sensibles a luz Azul/UV-A).
+
+Defina brevemente:
+
+1. **Fotocromos ($P_r \rightleftharpoons P_{fr}$) y su función fotorreguladora:**
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+2. **Diferencias morfofisiológicas entre Fotomorfogénesis y Escotomorfogénesis:**
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+3. **Síndrome de Evitación de la Sombra (Relación $R:FR$):**
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+## 3. Procedimiento Experimental
+
+### A. Montaje de Tratamientos ($n=3$ macetas/cajas por grupo)
+
+1. Siembre 10 semillas homogéneas por maceta o caja de Petri sobre sustrato humedecido.
+2. Distribuya las unidades experimentales en tres condiciones de iluminación durante 8 días:
+   - **T1 (Fotomorfogénesis - Luz Blanca / Control):** 3 macetas expuestas a fotoperíodo natural ($12\text{ h}$ luz / $12\text{ h}$ oscuridad).
+   - **T2 (Escotomorfogénesis - Oscuridad Continua):** 3 macetas cubiertas totalmente con papel aluminio y mantenidas en oscuridad absoluta.
+   - **T3 (Luz Filtrada - Filtro Rojo):** 3 macetas cubiertas con filtro celofán rojo.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % TRATAMIENTO 1: Luz Blanca (Fotomorfogénesis)
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, fill=yellow!15] (-0.1,-0.1) rectangle (1.1, 2.0);
+    % Sol dibujado arriba
+    \draw[orange, fill=yellow, thick] (0.5,2.3) circle (4pt);
+    
+    % Plántula desetiolada (corta, verde, hojas expandidas)
+    \draw[line width=1.5pt, green!50!black] (0.5,0.1) -- (0.5, 1.1);
+    \fill[green!60!black] (0.35,1.1) ellipse (4pt and 2pt);
+    \fill[green!60!black] (0.65,1.1) ellipse (4pt and 2pt);
+
+    \node[font=\fontsize{6}{7}\bfseries\selectfont, align=center] at (0.5, -0.4) {T1: Luz Blanca};
+    \node[font=\fontsize{5}{6}\selectfont, gray!50!black, align=center] at (0.5, -0.7) {Fotoperíodo ($n=3$)};
+  \end{scope}
+
+  % TRATAMIENTO 2: Oscuridad (Escotomorfogénesis / Etiolación)
+  \begin{scope}[shift={(2.6,0)}]
+    \draw[thick, fill=gray!85] (-0.1,-0.1) rectangle (1.1, 2.0);
+    \node[font=\fontsize{4.5}{5.5}\bfseries\selectfont, white] at (0.5, 1.8) {OSCURIDAD};
+    
+    % Plántula etiolada (larga, amarillenta, gancho apical)
+    \draw[line width=1.3pt, yellow!70!brown] (0.5,0.1) .. controls (0.5, 1.5) .. (0.35, 1.6);
+    \fill[yellow!80!black] (0.35,1.6) circle (2pt);
+
+    \node[font=\fontsize{6}{7}\bfseries\selectfont, align=center] at (0.5, -0.4) {T2: Oscuridad};
+    \node[font=\fontsize{5}{6}\selectfont, gray!50!black, align=center] at (0.5, -0.7) {Etiolación ($n=3$)};
+  \end{scope}
+
+  % TRATAMIENTO 3: Luz Roja / Filtro
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[thick, fill=red!15] (-0.1,-0.1) rectangle (1.1, 2.0);
+    \node[font=\fontsize{4.5}{5.5}\bfseries\selectfont, red!80!black] at (0.5, 1.8) {FILTRO ROJO};
+
+    % Plántula respuesta intermedia
+    \draw[line width=1.4pt, green!40!yellow] (0.5,0.1) -- (0.5, 1.3);
+    \fill[green!50!black] (0.4,1.3) ellipse (3pt and 1.5pt);
+    \fill[green!50!black] (0.6,1.3) ellipse (3pt and 1.5pt);
+
+    \node[font=\fontsize{6}{7}\bfseries\selectfont, align=center] at (0.5, -0.4) {T3: Luz Roja};
+    \node[font=\fontsize{5}{6}\selectfont, gray!50!black, align=center] at (0.5, -0.7) {Filtro / $R$ ($n=3$)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+### B. Evaluación Cuantitativa (Día 8)
+
+1. Extraiga con cuidado 5 plántulas representativas por maceta.
+2. Mida la **longitud del hipocótilo/hipocótilo-vástago** ($\text{mm}$) con regla graduada.
+3. Determine el **ancho/área de los cotiledones o primeras hojas verdaderas** ($\text{mm}$) con pie de rey.
+4. Evalúe la presencia/ausencia del gancho apical y el nivel de verdeamiento (pigmentación por clorofila).
+
+## 4. Registro de Resultados
+
+Calcule el promedio de la longitud del vástago y del ancho de la hoja a partir de las cinco plántulas por cada réplica, para luego calcular el promedio ($\bar{x}$) y la desviación estándar ($s$) para la longitud del vástago y el ancho foliar por tratamiento:
+
+$$\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n} \qquad s = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}}$$
+
+### Tabla 1. Parámetros Fotomórficos y Morfométricos
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{2.3cm}|c|c|c|c|c} 
+\hline
+\textbf{Tratamiento} & \textbf{Rép.} & \textbf{Long. Vástago (mm)} & \textbf{Ancho Hoja (mm)} & \textbf{Pigmentación} & \textbf{Gancho Apical}  \\ 
+\hline
+\multirow{3}{*}{\shortstack{1. Luz Blanca\\(Control)}} & A & & & & \\
+& B & & & & \\
+& C & & & & \\ 
+\hline
+\multicolumn{2}{c|}{\textbf{Promedio ($\bar{x}$)}} & & & --- & --- \\
+\multicolumn{2}{c|}{\textbf{Desv. Est. ($s$)}} & & & --- & --- \\ 
+\hline\hline
+\multirow{3}{*}{\shortstack{2. Oscuridad\\(Etioladas)}} & A & & & & \\
+& B & & & & \\
+& C & & & & \\ 
+\hline
+\multicolumn{2}{c|}{\textbf{Promedio ($\bar{x}$)}} & & & --- & --- \\
+\multicolumn{2}{c|}{\textbf{Desv. Est. ($s$)}} & & & --- & --- \\ 
+\hline\hline
+\multirow{3}{*}{\shortstack{3. Luz Roja\\(Filtro Celofán)}} & A & & & & \\
+& B & & & & \\
+& C & & & & \\ 
+\hline
+\multicolumn{2}{c|}{\textbf{Promedio ($\bar{x}$)}} & & & --- & --- \\
+\multicolumn{2}{c|}{\textbf{Desv. Est. ($s$)}} & & & --- & --- \\ 
+\hline
+\end{tabular}%
+}
+\end{center}
+
+Interprete los resultados observados en la tabla:
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+## 5. Análisis Gráfico
+
+Represente la longitud del vástago y el ancho de la hoja mediante diagramas de cajas y bigotes (boxplots).
+
+### Gráfica 1: Longitud del Vástago (mm)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Grid ggplot2
+  \draw[gray!20, step=0.5cm] (0,0) grid (6,4.0);
+  \draw[gray!50, step=1cm] (0,0) grid (6,4.0);
+  \draw[thick] (0,0) rectangle (6,4.0);
+  
+  % Eje X
+  \node[below, font=\tiny] at (1,0) {\textbf{Luz Blanca}};
+  \node[below, font=\tiny] at (3,0) {\textbf{Oscuridad}};
+  \node[below, font=\tiny] at (5,0) {\textbf{Luz Roja}};
+  \node[below=10pt, font=\small] at (3.25,0) {\textbf{Tratamiento Experimental}};
+  
+  % Eje Y
+  \node[rotate=90, above=10pt, font=\small] at (0,2.0) {\textbf{Longitud del Vástago (mm)}};
+\end{tikzpicture}
+\end{center}
+
+Interprete los resultados observados en la gráfica de la Longitud del Vástago (mm):
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+### Gráfica 2: Expansión Foliar / Ancho de Hoja (mm)
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Grid ggplot2
+  \draw[gray!20, step=0.5cm] (0,0) grid (6,4.0);
+  \draw[gray!50, step=1cm] (0,0) grid (6,4.0);
+  \draw[thick] (0,0) rectangle (6,4.0);
+  
+  % Eje X
+  \node[below, font=\tiny] at (1,0) {\textbf{Luz Blanca}};
+  \node[below, font=\tiny] at (3,0) {\textbf{Oscuridad}};
+  \node[below, font=\tiny] at (5,0) {\textbf{Luz Roja}};
+  \node[below=10pt, font=\small] at (3.25,0) {\textbf{Tratamiento Experimental}};
+  
+  % Eje Y
+  \node[rotate=90, above=10pt, font=\small] at (0,2.0) {\textbf{Ancho Foliar (mm)}};
+\end{tikzpicture}
+\end{center}
+
+Interprete los resultados observados en la gráfica de la Expansión Foliar (mm):
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+## 6. Actividades Complementarias
+
+1. Explique el mecanismo molecular mediante el cual la forma activa del fitocromo ($P_{fr}$) promueve la degradación de los factores de transcripción **PIF** (*Phytochrome Interacting Factors*) para desencadenar la fotomorfogénesis.
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+2. ¿Por qué las plántulas etioladas desarrolladas en oscuridad absoluta presentan acumulación de **protoclorofilida** en lugar de clorofila activa?
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+3. ¿Qué diferencia fisiológica existe entre la respuesta regulada por fitocromos (Luz Roja) y la respuesta fototrópica mediada por fototropinas (Luz Azul)?
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+## 7. Conclusión
+
+Interprete los resultados cuantitativos relacionando la elongación del vástago y la expansión foliar con el papel fotorregulador de la luz en el desarrollo vegetal:
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+## 8. Bibliografía
+
+- Azcón-Bieto, J., & Talón, M. (2008). *Fundamentos de Fisiología Vegetal* (2.ª ed.). McGraw-Hill.
+- Franklin, K. A., & Quail, P. H. (2010). Phytochrome signaling pathways. *Frontiers in Plant Science*, 1, 12.
+- Taiz, L., & Zeiger, E. (2002). *Plant Physiology* (3rd ed.). Sinauer Associates.

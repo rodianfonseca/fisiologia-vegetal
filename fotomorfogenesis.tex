@@ -1,0 +1,680 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  spanish,
+  10pt,
+  letterpaper,
+  twocolumn]{article}
+\usepackage{xcolor}
+\usepackage[top=1.0cm,bottom=1.5cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Fira Sans}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Fira Sans}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{multirow}
+\renewcommand{\arraystretch}{1.9}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Práctica 8 -- Fotomorfogénesis y Escotomorfogénesis},
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{\vspace{-1.5em}{\Huge \textbf{Práctica 8 -- Fotomorfogénesis y
+Escotomorfogénesis}}\vspace{-1.5em}}
+\date{}
+\begin{document}
+\maketitle
+
+
+\setstretch{1.2}
+\textbf{Fecha}: \hrulefill \hfill \textbf{Grupo}: \hrulefill
+
+\textbf{Nombre:} \hrulefill
+
+\textbf{Objetivos:}
+
+\begin{itemize}
+\tightlist
+\item
+  Evaluar el efecto de la calidad y presencia/ausencia de luz sobre las
+  respuestas fotomórficas y el desarrollo de plántulas de
+  dicotiledóneas.
+\item
+  Comparar cuantitativamente las características del crecimiento
+  etiolado (escotomorfogénesis) frente al desarrollo desetiolado
+  (fotomorfogénesis).
+\end{itemize}
+
+\subsection{1. Materiales}\label{materiales}
+
+\begin{itemize}
+\tightlist
+\item
+  90 semillas de frijol (\emph{Phaseolus vulgaris}) o lenteja
+  (\emph{Lens culinaris}).
+\item
+  9 cajas de Petri o macetas pequeñas con vermiculita/algodón.
+\item
+  Papel aluminio.
+\item
+  Papel celofán de color rojo.
+\item
+  Regla graduada milimetrada y pie de rey / calibrador.
+\item
+  Tijeras y cinta de enmascarar.
+\end{itemize}
+
+\subsection{2. Aspectos Teóricos e
+Introducción}\label{aspectos-teuxf3ricos-e-introducciuxf3n}
+
+La luz no solo proporciona la energía para la fotosíntesis, sino que
+actúa como una señal ambiental crítica que dirige el desarrollo vegetal
+a través de la \textbf{fotomorfogénesis}. En ausencia de luz, la
+plántula activa el programa de \textbf{escotomorfogénesis} (etiolación),
+priorizando la elongación del vástago para atravesar el suelo antes de
+agotar las reservas de la semilla. Este cambio morfogénico está mediado
+por fotorreceptores especializados como los \textbf{fitocromos}
+(sensibles a luz Roja/Roja Lejana, \(R/FR\)) y los
+\textbf{criptocromos/fototropinas} (sensibles a luz Azul/UV-A).
+
+Defina brevemente:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Fotocromos (\(P_r \rightleftharpoons P_{fr}\)) y su función
+  fotorreguladora:}
+\end{enumerate}
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{Diferencias morfofisiológicas entre Fotomorfogénesis y
+  Escotomorfogénesis:}
+\end{enumerate}
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \textbf{Síndrome de Evitación de la Sombra (Relación \(R:FR\)):}
+\end{enumerate}
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\subsection{3. Procedimiento
+Experimental}\label{procedimiento-experimental}
+
+\subsubsection{\texorpdfstring{A. Montaje de Tratamientos (\(n=3\)
+macetas/cajas por
+grupo)}{A. Montaje de Tratamientos (n=3 macetas/cajas por grupo)}}\label{a.-montaje-de-tratamientos-n3-macetascajas-por-grupo}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Siembre 10 semillas homogéneas por maceta o caja de Petri sobre
+  sustrato humedecido.
+\item
+  Distribuya las unidades experimentales en tres condiciones de
+  iluminación durante 8 días:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{T1 (Fotomorfogénesis - Luz Blanca / Control):} 3 macetas
+    expuestas a fotoperíodo natural (\(12\text{ h}\) luz /
+    \(12\text{ h}\) oscuridad).
+  \item
+    \textbf{T2 (Escotomorfogénesis - Oscuridad Continua):} 3 macetas
+    cubiertas totalmente con papel aluminio y mantenidas en oscuridad
+    absoluta.
+  \item
+    \textbf{T3 (Luz Filtrada - Filtro Rojo):} 3 macetas cubiertas con
+    filtro celofán rojo.
+  \end{itemize}
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % TRATAMIENTO 1: Luz Blanca (Fotomorfogénesis)
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, fill=yellow!15] (-0.1,-0.1) rectangle (1.1, 2.0);
+    % Sol dibujado arriba
+    \draw[orange, fill=yellow, thick] (0.5,2.3) circle (4pt);
+    
+    % Plántula desetiolada (corta, verde, hojas expandidas)
+    \draw[line width=1.5pt, green!50!black] (0.5,0.1) -- (0.5, 1.1);
+    \fill[green!60!black] (0.35,1.1) ellipse (4pt and 2pt);
+    \fill[green!60!black] (0.65,1.1) ellipse (4pt and 2pt);
+
+    \node[font=\fontsize{6}{7}\bfseries\selectfont, align=center] at (0.5, -0.4) {T1: Luz Blanca};
+    \node[font=\fontsize{5}{6}\selectfont, gray!50!black, align=center] at (0.5, -0.7) {Fotoperíodo ($n=3$)};
+  \end{scope}
+
+  % TRATAMIENTO 2: Oscuridad (Escotomorfogénesis / Etiolación)
+  \begin{scope}[shift={(2.6,0)}]
+    \draw[thick, fill=gray!85] (-0.1,-0.1) rectangle (1.1, 2.0);
+    \node[font=\fontsize{4.5}{5.5}\bfseries\selectfont, white] at (0.5, 1.8) {OSCURIDAD};
+    
+    % Plántula etiolada (larga, amarillenta, gancho apical)
+    \draw[line width=1.3pt, yellow!70!brown] (0.5,0.1) .. controls (0.5, 1.5) .. (0.35, 1.6);
+    \fill[yellow!80!black] (0.35,1.6) circle (2pt);
+
+    \node[font=\fontsize{6}{7}\bfseries\selectfont, align=center] at (0.5, -0.4) {T2: Oscuridad};
+    \node[font=\fontsize{5}{6}\selectfont, gray!50!black, align=center] at (0.5, -0.7) {Etiolación ($n=3$)};
+  \end{scope}
+
+  % TRATAMIENTO 3: Luz Roja / Filtro
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[thick, fill=red!15] (-0.1,-0.1) rectangle (1.1, 2.0);
+    \node[font=\fontsize{4.5}{5.5}\bfseries\selectfont, red!80!black] at (0.5, 1.8) {FILTRO ROJO};
+
+    % Plántula respuesta intermedia
+    \draw[line width=1.4pt, green!40!yellow] (0.5,0.1) -- (0.5, 1.3);
+    \fill[green!50!black] (0.4,1.3) ellipse (3pt and 1.5pt);
+    \fill[green!50!black] (0.6,1.3) ellipse (3pt and 1.5pt);
+
+    \node[font=\fontsize{6}{7}\bfseries\selectfont, align=center] at (0.5, -0.4) {T3: Luz Roja};
+    \node[font=\fontsize{5}{6}\selectfont, gray!50!black, align=center] at (0.5, -0.7) {Filtro / $R$ ($n=3$)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{B. Evaluación Cuantitativa (Día
+8)}\label{b.-evaluaciuxf3n-cuantitativa-duxeda-8}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Extraiga con cuidado 5 plántulas representativas por maceta.
+\item
+  Mida la \textbf{longitud del hipocótilo/hipocótilo-vástago}
+  (\(\text{mm}\)) con regla graduada.
+\item
+  Determine el \textbf{ancho/área de los cotiledones o primeras hojas
+  verdaderas} (\(\text{mm}\)) con pie de rey.
+\item
+  Evalúe la presencia/ausencia del gancho apical y el nivel de
+  verdeamiento (pigmentación por clorofila).
+\end{enumerate}
+
+\subsection{4. Registro de Resultados}\label{registro-de-resultados}
+
+Calcule el promedio de la longitud del vástago y del ancho de la hoja a
+partir de las cinco plántulas por cada réplica, para luego calcular el
+promedio (\(\bar{x}\)) y la desviación estándar (\(s\)) para la longitud
+del vástago y el ancho foliar por tratamiento:
+
+\[\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n} \qquad s = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}}\]
+
+\subsubsection{Tabla 1. Parámetros Fotomórficos y
+Morfométricos}\label{tabla-1.-paruxe1metros-fotomuxf3rficos-y-morfomuxe9tricos}
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{2.3cm}|c|c|c|c|c} 
+\hline
+\textbf{Tratamiento} & \textbf{Rép.} & \textbf{Long. Vástago (mm)} & \textbf{Ancho Hoja (mm)} & \textbf{Pigmentación} & \textbf{Gancho Apical}  \\ 
+\hline
+\multirow{3}{*}{\shortstack{1. Luz Blanca\\(Control)}} & A & & & & \\
+& B & & & & \\
+& C & & & & \\ 
+\hline
+\multicolumn{2}{c|}{\textbf{Promedio ($\bar{x}$)}} & & & --- & --- \\
+\multicolumn{2}{c|}{\textbf{Desv. Est. ($s$)}} & & & --- & --- \\ 
+\hline\hline
+\multirow{3}{*}{\shortstack{2. Oscuridad\\(Etioladas)}} & A & & & & \\
+& B & & & & \\
+& C & & & & \\ 
+\hline
+\multicolumn{2}{c|}{\textbf{Promedio ($\bar{x}$)}} & & & --- & --- \\
+\multicolumn{2}{c|}{\textbf{Desv. Est. ($s$)}} & & & --- & --- \\ 
+\hline\hline
+\multirow{3}{*}{\shortstack{3. Luz Roja\\(Filtro Celofán)}} & A & & & & \\
+& B & & & & \\
+& C & & & & \\ 
+\hline
+\multicolumn{2}{c|}{\textbf{Promedio ($\bar{x}$)}} & & & --- & --- \\
+\multicolumn{2}{c|}{\textbf{Desv. Est. ($s$)}} & & & --- & --- \\ 
+\hline
+\end{tabular}%
+}
+\end{center}
+
+Interprete los resultados observados en la tabla:
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\subsection{5. Análisis Gráfico}\label{anuxe1lisis-gruxe1fico}
+
+Represente la longitud del vástago y el ancho de la hoja mediante
+diagramas de cajas y bigotes (boxplots).
+
+\subsubsection{Gráfica 1: Longitud del Vástago
+(mm)}\label{gruxe1fica-1-longitud-del-vuxe1stago-mm}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Grid ggplot2
+  \draw[gray!20, step=0.5cm] (0,0) grid (6,4.0);
+  \draw[gray!50, step=1cm] (0,0) grid (6,4.0);
+  \draw[thick] (0,0) rectangle (6,4.0);
+  
+  % Eje X
+  \node[below, font=\tiny] at (1,0) {\textbf{Luz Blanca}};
+  \node[below, font=\tiny] at (3,0) {\textbf{Oscuridad}};
+  \node[below, font=\tiny] at (5,0) {\textbf{Luz Roja}};
+  \node[below=10pt, font=\small] at (3.25,0) {\textbf{Tratamiento Experimental}};
+  
+  % Eje Y
+  \node[rotate=90, above=10pt, font=\small] at (0,2.0) {\textbf{Longitud del Vástago (mm)}};
+\end{tikzpicture}
+\end{center}
+
+Interprete los resultados observados en la gráfica de la Longitud del
+Vástago (mm):
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\subsubsection{Gráfica 2: Expansión Foliar / Ancho de Hoja
+(mm)}\label{gruxe1fica-2-expansiuxf3n-foliar-ancho-de-hoja-mm}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Grid ggplot2
+  \draw[gray!20, step=0.5cm] (0,0) grid (6,4.0);
+  \draw[gray!50, step=1cm] (0,0) grid (6,4.0);
+  \draw[thick] (0,0) rectangle (6,4.0);
+  
+  % Eje X
+  \node[below, font=\tiny] at (1,0) {\textbf{Luz Blanca}};
+  \node[below, font=\tiny] at (3,0) {\textbf{Oscuridad}};
+  \node[below, font=\tiny] at (5,0) {\textbf{Luz Roja}};
+  \node[below=10pt, font=\small] at (3.25,0) {\textbf{Tratamiento Experimental}};
+  
+  % Eje Y
+  \node[rotate=90, above=10pt, font=\small] at (0,2.0) {\textbf{Ancho Foliar (mm)}};
+\end{tikzpicture}
+\end{center}
+
+Interprete los resultados observados en la gráfica de la Expansión
+Foliar (mm):
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\subsection{6. Actividades
+Complementarias}\label{actividades-complementarias}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Explique el mecanismo molecular mediante el cual la forma activa del
+  fitocromo (\(P_{fr}\)) promueve la degradación de los factores de
+  transcripción \textbf{PIF} (\emph{Phytochrome Interacting Factors})
+  para desencadenar la fotomorfogénesis.
+\end{enumerate}
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  ¿Por qué las plántulas etioladas desarrolladas en oscuridad absoluta
+  presentan acumulación de \textbf{protoclorofilida} en lugar de
+  clorofila activa?
+\end{enumerate}
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  ¿Qué diferencia fisiológica existe entre la respuesta regulada por
+  fitocromos (Luz Roja) y la respuesta fototrópica mediada por
+  fototropinas (Luz Azul)?
+\end{enumerate}
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\subsection{7. Conclusión}\label{conclusiuxf3n}
+
+Interprete los resultados cuantitativos relacionando la elongación del
+vástago y la expansión foliar con el papel fotorregulador de la luz en
+el desarrollo vegetal:
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\hrulefill
+
+\subsection{8. Bibliografía}\label{bibliografuxeda}
+
+\begin{itemize}
+\tightlist
+\item
+  Azcón-Bieto, J., \& Talón, M. (2008). \emph{Fundamentos de Fisiología
+  Vegetal} (2.ª ed.). McGraw-Hill.
+\item
+  Franklin, K. A., \& Quail, P. H. (2010). Phytochrome signaling
+  pathways. \emph{Frontiers in Plant Science}, 1, 12.
+\item
+  Taiz, L., \& Zeiger, E. (2002). \emph{Plant Physiology} (3rd ed.).
+  Sinauer Associates.
+\end{itemize}
+
+
+
+
+\end{document}
